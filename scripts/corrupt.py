@@ -1,8 +1,8 @@
 import shutil
 import sqlite3
 
-shutil.copy("warehouse.db", "corrupted.db")
-conn = sqlite3.connect("corrupted.db")
+shutil.copy("db/warehouse.db", "db/corrupted.db")
+conn = sqlite3.connect("db/corrupted.db")
 
 # 1. Duplicate rows (uniqueness)
 conn.execute("INSERT INTO customers SELECT * FROM customers LIMIT 1")
@@ -46,7 +46,7 @@ conn.execute("""
 conn.execute("""
     INSERT INTO orders SELECT 'order_without_payment', customer_id, order_status,
         order_purchase_timestamp, order_approved_at, order_delivered_carrier_date,
-        order_delivered_customer_date, order_estimated_delivery_date
+        order_delivered_customer_date, order_estimated_delivery_date, delivery_days
     FROM orders LIMIT 1
 """)
 

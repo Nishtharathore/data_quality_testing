@@ -1,9 +1,9 @@
 # Data Quality Testing: Olist E-commerce Pipeline
 
-A pytest suite that validates a small ETL pipeline (CSV → pandas → SQLite) built on the public Olist e-commerce dataset, and is proven to catch bad data.
+A pytest suite that validates a small ETL pipeline (CSV → pandas transform → SQLite) built on the public Olist e-commerce dataset, and is proven to catch bad data.
 
 
-## Checks (26 tests)
+## Checks (39 tests)
 
 | Dimension | Verifies |
 |---|---|
@@ -12,11 +12,12 @@ A pytest suite that validates a small ETL pipeline (CSV → pandas → SQLite) b
 | Completeness | Required columns have no nulls |
 | Validity and lifecycle | Allowed order statuses, no negative payments, delivered and shipped orders have the dates their status requires |
 | Integrity | Every order has a customer and a payment; every payment has an order |
+| Transformation | Dates convert without loss; derived `delivery_days` matches an independent recomputation, is NULL when undelivered and never negative |
 
 ## Findings and proof
 
 - The real data has **23 delivered orders** with missing lifecycle dates and **1 delivered order** with no payment. They are baselined in `tests/*.json`, so the suite fails only on new problems.
-- `scripts/corrupt.py` plants 8 kinds of damage in a copy of the database, and the suite catches them.
+- `scripts/corrupt.py` plants several kinds of damage in a copy of the database, and the suite catches them.
 
 ## Run it
 

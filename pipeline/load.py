@@ -15,6 +15,7 @@ TABLES = {
 
 
 def run(raw_dir=RAW_DIR, db_path=DB_PATH):
+    Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(db_path) as conn:
         for table, filename in TABLES.items():
             df = pd.read_csv(Path(raw_dir) / filename)
